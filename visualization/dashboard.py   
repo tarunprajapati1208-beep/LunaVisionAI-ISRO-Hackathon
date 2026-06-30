@@ -1,0 +1,20 @@
+import streamlit as st
+import numpy as np
+
+from processing.radar_processor import RadarProcessor
+
+st.title("🌕 LunaVision AI Dashboard")
+
+# dummy DEM (later real data aayega)
+dem = np.random.rand(100, 100)
+roughness = np.random.rand(100, 100)
+
+# radar processing
+radar = RadarProcessor(dem, roughness)
+radar_result = radar.process()
+
+ice_map = radar_result["ice_confidence"]
+
+# DISPLAY
+st.subheader("Ice Probability Map ❄️")
+st.image(ice_map, clamp=True)
